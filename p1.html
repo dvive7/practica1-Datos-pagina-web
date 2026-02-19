@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 20px;} 
+        .error {color: red; font-weight: bold;}
+        .output {margin-top: 20px; padding: 10px; border: 1px solid #ccc;}
+        .highlight {background-color: #f0f8ff; border-color: #007acc;}
+    </style>
+</head>
+<body>
+    <h1>Formulario de Registro</h1>
+        <p>Nombre:</p><input type="text" id="nombre"> <br> <br>
+        <p>Correo:</p><input type="email" id="email"> <br> <br>
+        <p>Edad:</p><input type="number" id="edad"> <br> <br>
+        <button onclick="mostrarDatos()">Enviar</button>
+        <button onclick="borrarDatos()">Borrar</button>
+    <div id="resultado" class="output"></div> 
+    <p id="mensaje error"></p>
+    <script>
+        function mostrarDatos() {
+            const name = document.getElementById("nombre").value;
+            const email = document.getElementById("email").value;
+            const age = document.getElementById("edad").value;
+            console.log("Datos ingresados: " + name + " " + email + " " + age);
+            if (name == ""||email == ""|| age == "") {
+                document.getElementById("mensaje error").innerHTML = "Completa los daltos faltantes";
+                document.getElementById("resultado").innerHTML = "";  
+            } else {
+            document.getElementById("resultado").innerHTML = "Datos: " + name + " " + email + " " + age;
+            document.getElementById("mensaje error").innerHTML = "";
+            }
+        }
+
+        function borrarDatos() {
+    document.getElementById("resultado").innerHTML = "";
+    document.getElementById("nombre").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("edad").value = "";
+    console.log("Datos borrados");
+}
+    </script>
+</body>
+</html>
